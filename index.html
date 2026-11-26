@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformasi Geometri - Kelas 9 MTs</title>
+<style>
+:root{--bg:#fff;--tx:#111;--bl:#0b3d91;--rd:#b71c1c;--gr:#1b5e20;--ln:#222;--soft:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;color:var(--bl);margin:.2em 0}
+h2{font-size:1.3rem;color:var(--bl);border-bottom:3px solid var(--bl);padding-bottom:4px;margin-top:0}
+section{background:#fff;border:3px solid var(--ln);border-radius:14px;padding:16px;margin:16px 0}
+.box{background:var(--soft);border-left:8px solid var(--bl);padding:10px 14px;border-radius:8px;margin:10px 0}
+button{font:inherit;font-weight:bold;min-height:52px;padding:8px 18px;margin:4px 4px 4px 0;border:3px solid var(--bl);background:#fff;color:var(--bl);border-radius:12px;cursor:pointer}
+button:hover,button:focus{outline:4px solid #ffb300}
+button.on,button.main{background:var(--bl);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=range]{width:100%;height:36px;accent-color:var(--bl)}
+canvas{width:100%;display:block;border:3px solid var(--ln);border-radius:10px;background:#fff;touch-action:none}
+details{border:3px solid var(--ln);border-radius:10px;padding:8px 12px;margin:12px 0;background:#fffdf3}
+summary{font-weight:bold;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ok{color:var(--gr);font-weight:bold}
+.pt{font-family:"Courier New",monospace;font-weight:bold}
+table{border-collapse:collapse;width:100%}
+td,th{border:2px solid var(--ln);padding:6px;text-align:center}
+th{background:var(--bl);color:#fff}
+.leg span{display:inline-block;margin-right:14px;font-weight:bold}
+ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Transformasi Geometri</h1>
+<p><b>Matematika - Kelas 9 MTs</b></p>
+<div class="box">
+<b>Tujuan belajar. Setelah belajar, kamu bisa:</b>
+<ul>
+<li>Menyebutkan 4 jenis transformasi.</li>
+<li>Menentukan bayangan titik setelah transformasi.</li>
+<li>Menjelaskan apa yang berubah dan apa yang tetap.</li>
+</ul>
+</div>
+</header>
+
+<section>
+<h2>Pemantik</h2>
+<p>Kamu membuka foto di ponsel. Kamu <b>menggeser</b> foto itu. Lalu kamu <b>memutarnya</b>. Lalu kamu <b>memperbesarnya</b> dengan dua jari.</p>
+<p><b>Apakah bentuk foto ikut berubah?</b> Apa yang berubah? Apa yang tetap?</p>
+<p>Pikirkan dulu jawabanmu. Lalu lanjut belajar ya!</p>
+</section>
+
+<section>
+<h2>Penjelasan Bertahap</h2>
+<p id="stp" style="font-weight:bold"></p>
+<div class="box" id="stx" aria-live="polite"></div>
+<button id="bk">Kembali</button>
+<button id="nx" class="main">Lanjut</button>
+</section>
+
+<section>
+<h2>Coba Sendiri</h2>
+<p>Segitiga <b style="color:#0b3d91">ABC</b> (biru) adalah bangun awal. Bayangannya <b style="color:#b71c1c">A'B'C'</b> (merah). Pilih jenis transformasi, lalu ubah nilainya.</p>
+<div id="tabs" role="group" aria-label="Jenis transformasi"></div>
+<div id="ctl" style="margin:8px 0"></div>
+<canvas id="cv" role="img" aria-label="Bidang koordinat dengan segitiga dan bayangannya"></canvas>
+<div class="box" id="rule" aria-live="polite"></div>
+<table><thead><tr><th>Titik awal</th><th>Bayangan</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<section>
+<h2>Contoh Soal</h2>
+
+<details>
+<summary>Soal 1 - Translasi</summary>
+<p>Titik P(2, 3) digeser oleh translasi (4, -5). Tentukan bayangan P.</p>
+<p><b>Pembahasan:</b></p>
+<p>Langkah 1. Rumusnya: (x, y) menjadi (x + a, y + b).</p>
+<p>Langkah 2. Ganti nilainya: (2 + 4, 3 + (-5)).</p>
+<p>Langkah 3. Hitung: (6, -2).</p>
+<p class="ok">Jawab: P'(6, -2)</p>
+</details>
+
+<details>
+<summary>Soal 2 - Refleksi</summary>
+<p>Titik Q(-3, 4) dicerminkan terhadap sumbu x. Tentukan bayangan Q.</p>
+<p><b>Pembahasan:</b></p>
+<p>Langkah 1. Pada cermin sumbu x, titik pindah ke seberang sumbu x. Jaraknya sama.</p>
+<p>Langkah 2. Rumusnya: (x, y) menjadi (x, -y).</p>
+<p>Langkah 3. Ganti nilainya: (-3, -4).</p>
+<p class="ok">Jawab: Q'(-3, -4)</p>
+</details>
+
+<details>
+<summary>Soal 3 - Rotasi lalu Dilatasi</summary>
+<p>Titik R(2, 1) diputar 90&deg; berlawanan arah jarum jam dengan pusat O(0, 0). Hasilnya diperbesar dengan dilatasi pusat O dan faktor k = 2. Tentukan bayangan akhir.</p>
+<p><b>Pembahasan:</b></p>
+<p>Langkah 1. Rotasi 90&deg;: (x, y) menjadi (-y, x). Jadi (2, 1) menjadi (-1, 2).</p>
+<p>Langkah 2. Dilatasi k = 2: (x, y) menjadi (2x, 2y). Jadi (-1, 2) menjadi (-2, 4).</p>
+<p class="ok">Jawab: R''(-2, 4)</p>
+</details>
+</section>
+
+<section>
+<h2>Rangkuman</h2>
+<table>
+<tr><th>Jenis</th><th>Aturan</th><th>Bentuk &amp; ukuran</th></tr>
+<tr><td>Translasi (geser)</td><td>(x + a, y + b)</td><td>Tetap</td></tr>
+<tr><td>Refleksi (cermin)</td><td>sumbu x: (x, -y)<br>sumbu y: (-x, y)<br>y = x: (y, x)<br>y = -x: (-y, -x)</td><td>Tetap</td></tr>
+<tr><td>Rotasi (putar, pusat O)</td><td>90&deg;: (-y, x)<br>180&deg;: (-x, -y)<br>270&deg;: (y, -x)</td><td>Tetap</td></tr>
+<tr><td>Dilatasi (skala k, pusat O)</td><td>(kx, ky)</td><td>Ukuran berubah</td></tr>
+</table>
+<div class="box">
+<b>Ingat:</b> Translasi, refleksi, dan rotasi tidak mengubah bentuk dan ukuran. Dilatasi mengubah ukuran.
+</div>
+<p><b>Jawaban pemantik:</b> Menggeser dan memutar foto tidak mengubah bentuknya. Memperbesar foto mengubah ukurannya.</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ===== Penjelasan bertahap ===== */
+var steps=[
+"<b>Apa itu transformasi?</b><br>Transformasi mengubah posisi atau ukuran sebuah bangun. Ada 4 jenis: translasi, refleksi, rotasi, dan dilatasi.",
+"<b>1. Translasi = menggeser.</b><br>Semua titik bergeser sejauh sama. Geser (a, b) berarti ke kanan a dan ke atas b.<br><span class='pt'>(x, y) &rarr; (x + a, y + b)</span><br>Contoh: (1, 1) digeser (3, 2) menjadi (4, 3).",
+"<b>2. Refleksi = mencerminkan.</b><br>Bayangan seperti di cermin. Jarak ke cermin sama.<br><span class='pt'>Sumbu x: (x, -y)<br>Sumbu y: (-x, y)</span><br>Contoh: (3, 2) dicerminkan terhadap sumbu y menjadi (-3, 2).",
+"<b>3. Rotasi = memutar.</b><br>Kita putar titik dengan pusat O(0, 0). Arah positif berlawanan jarum jam.<br><span class='pt'>90&deg;: (x, y) &rarr; (-y, x)<br>180&deg;: (x, y) &rarr; (-x, -y)</span><br>Contoh: (3, 1) diputar 90&deg; menjadi (-1, 3).",
+"<b>4. Dilatasi = memperbesar atau memperkecil.</b><br>Setiap titik dikali faktor k dari pusat O.<br><span class='pt'>(x, y) &rarr; (kx, ky)</span><br>Jika k &gt; 1 bangun membesar. Jika 0 &lt; k &lt; 1 mengecil. Jika k negatif, bangun juga terbalik.<br>Sekarang coba sendiri di bawah!"
+];
+var si=0,stp=document.getElementById("stp"),stx=document.getElementById("stx"),bk=document.getElementById("bk"),nx=document.getElementById("nx");
+function showStep(){
+stp.textContent="Langkah "+(si+1)+" dari "+steps.length;
+stx.innerHTML=steps[si];
+bk.disabled=si===0;
+nx.disabled=si===steps.length-1;
+nx.textContent=si===steps.length-1?"Selesai":"Lanjut";
+}
+bk.onclick=function(){if(si>0){si--;showStep();}};
+nx.onclick=function(){if(si<steps.length-1){si++;showStep();}};
+showStep();
+
+/* ===== Visualisasi interaktif ===== */
+var R=9;
+var P=[["A",1,1],["B",3,1],["C",1,2]];
+var type="translasi",a=3,b=2,k=2,ang=90,ref="x";
+var cv=document.getElementById("cv"),cx=cv.getContext("2d");
+var tabs=document.getElementById("tabs"),ctl=document.getElementById("ctl");
+var names={translasi:"Translasi",refleksi:"Refleksi",rotasi:"Rotasi",dilatasi:"Dilatasi"};
+var refN={x:"Sumbu x",y:"Sumbu y","y=x":"Garis y = x","y=-x":"Garis y = -x"};
+
+function tf(x,y){
+if(type==="translasi")return[x+a,y+b];
+if(type==="refleksi"){
+if(ref==="x")return[x,-y];
+if(ref==="y")return[-x,y];
+if(ref==="y=x")return[y,x];
+return[-y,-x];}
+if(type==="rotasi"){
+if(ang===90)return[-y,x];
+if(ang===180)return[-x,-y];
+return[y,-x];}
+return[k*x,k*y];
+}
+function fm(n){return String(Math.round(n*10)/10).replace("-","\u2212");}
+function ruleText(){
+if(type==="translasi")return"Translasi ("+a+", "+b+"): (x, y) &rarr; (x + "+a+", y + "+b+")<br>Digeser "+Math.abs(a)+" ke "+(a>=0?"kanan":"kiri")+" dan "+Math.abs(b)+" ke "+(b>=0?"atas":"bawah")+".";
+if(type==="refleksi"){
+var r={x:"(x, y) &rarr; (x, -y)",y:"(x, y) &rarr; (-x, y)","y=x":"(x, y) &rarr; (y, x)","y=-x":"(x, y) &rarr; (-y, -x)"}[ref];
+return"Refleksi terhadap "+refN[ref].toLowerCase()+":<br>"+r;}
+if(type==="rotasi"){
+var q={90:"(x, y) &rarr; (-y, x)",180:"(x, y) &rarr; (-x, -y)",270:"(x, y) &rarr; (y, -x)"}[ang];
+return"Rotasi "+ang+"&deg; pusat O, berlawanan jarum jam:<br>"+q;}
+var t=k>1?"Bangun membesar.":(k>0&&k<1?"Bangun mengecil.":(k===1?"Ukuran sama.":(k===0?"Semua titik jadi satu di O.":"Bangun terbalik dan berubah ukuran.")));
+return"Dilatasi pusat O, k = "+fm(k)+": (x, y) &rarr; ("+fm(k)+"x, "+fm(k)+"y)<br>"+t;
+}
+function buildTabs(){
+tabs.innerHTML="";
+Object.keys(names).forEach(function(n){
+var e=document.createElement("button");
+e.textContent=names[n];
+if(n===type)e.className="on";
+e.setAttribute("aria-pressed",n===type);
+e.onclick=function(){type=n;buildTabs();buildCtl();render();};
+tabs.appendChild(e);});
+}
+function slider(label,id,min,max,step,val,cb){
+var d=document.createElement("div");
+var l=document.createElement("label");l.htmlFor=id;l.style.fontWeight="bold";
+var s=document.createElement("input");s.type="range";s.id=id;s.min=min;s.max=max;s.step=step;s.value=val;
+function u(){l.innerHTML=label+" = <span class='pt'>"+fm(parseFloat(s.value))+"</span>";}
+s.oninput=function(){cb(parseFloat(s.value));u();render();};
+u();d.appendChild(l);d.appendChild(s);ctl.appendChild(d);
+}
+function choice(opts,cur,cb,fmt){
+opts.forEach(function(o){
+var e=document.createElement("button");
+e.textContent=fmt(o);
+if(o===cur)e.className="on";
+e.onclick=function(){cb(o);buildCtl();render();};
+ctl.appendChild(e);});
+}
+function buildCtl(){
+ctl.innerHTML="";
+if(type==="translasi"){
+slider("a (geser mendatar)","sa",-6,6,1,a,function(v){a=v;});
+slider("b (geser tegak)","sb",-6,6,1,b,function(v){b=v;});}
+else if(type==="refleksi"){
+choice(["x","y","y=x","y=-x"],ref,function(o){ref=o;},function(o){return refN[o];});}
+else if(type==="rotasi"){
+choice([90,180,270],ang,function(o){ang=o;},function(o){return o+"\u00B0";});}
+else{
+slider("k (faktor skala)","sk",-3,3,0.5,k,function(v){k=v;});}
+}
+function size(){
+var w=cv.parentNode.clientWidth-38;
+if(w<260)w=260;
+var d=window.devicePixelRatio||1;
+cv.style.width=w+"px";cv.style.height=w+"px";
+cv.width=w*d;cv.height=w*d;
+cx.setTransform(d,0,0,d,0,0);
+return w;
+}
+function render(){
+var W=size(),s=W/(2*R),o=W/2;
+function X(x){return o+x*s;}
+function Y(y){return o-y*s;}
+cx.clearRect(0,0,W,W);
+cx.lineWidth=1;cx.strokeStyle="#bbb";
+for(var i=-R;i<=R;i++){
+cx.beginPath();cx.moveTo(X(i),0);cx.lineTo(X(i),W);cx.stroke();
+cx.beginPath();cx.moveTo(0,Y(i));cx.lineTo(W,Y(i));cx.stroke();}
+cx.strokeStyle="#111";cx.lineWidth=3;
+cx.beginPath();cx.moveTo(0,o);cx.lineTo(W,o);cx.stroke();
+cx.beginPath();cx.moveTo(o,0);cx.lineTo(o,W);cx.stroke();
+cx.fillStyle="#111";cx.font="bold "+Math.max(12,W/34)+"px Arial";
+cx.textAlign="center";cx.textBaseline="top";
+for(i=-R+1;i<R;i+=2){if(i!==0){cx.fillText(i,X(i),o+4);}}
+cx.textAlign="right";cx.textBaseline="middle";
+for(i=-R+1;i<R;i+=2){if(i!==0){cx.fillText(i,o-5,Y(i));}}
+cx.fillText("x",W-6,o-12);cx.textAlign="left";cx.fillText("y",o+8,12);
+/* garis cermin */
+if(type==="refleksi"&&(ref==="y=x"||ref==="y=-x")){
+var m=ref==="y=x"?1:-1;
+cx.strokeStyle="#1b5e20";cx.lineWidth=3;cx.setLineDash([10,6]);
+cx.beginPath();cx.moveTo(X(-R),Y(-R*m));cx.lineTo(X(R),Y(R*m));cx.stroke();cx.setLineDash([]);}
+if(type==="refleksi"&&(ref==="x"||ref==="y")){
+cx.strokeStyle="#1b5e20";cx.lineWidth=5;cx.setLineDash([10,6]);
+cx.beginPath();
+if(ref==="x"){cx.moveTo(0,o);cx.lineTo(W,o);}else{cx.moveTo(o,0);cx.lineTo(o,W);}
+cx.stroke();cx.setLineDash([]);}
+var Q=P.map(function(p){var r=tf(p[1],p[2]);return[p[0]+"'",r[0],r[1]];});
+function tri(T,col,fill){
+cx.beginPath();
+T.forEach(function(p,j){if(j===0)cx.moveTo(X(p[1]),Y(p[2]));else cx.lineTo(X(p[1]),Y(p[2]));});
+cx.closePath();cx.fillStyle=fill;cx.fill();
+cx.strokeStyle=col;cx.lineWidth=3;cx.stroke();
+cx.fillStyle=col;cx.font="bold "+Math.max(14,W/28)+"px Arial";cx.textAlign="center";cx.textBaseline="middle";
+T.forEach(function(p){
+cx.beginPath();cx.arc(X(p[1]),Y(p[2]),5,0,7);cx.fill();
+cx.fillText(p[0],X(p[1])+14,Y(p[2])-14);});
+}
+cx.strokeStyle="#777";cx.lineWidth=1.5;cx.setLineDash([4,5]);
+P.forEach(function(p,j){cx.beginPath();cx.moveTo(X(p[1]),Y(p[2]));cx.lineTo(X(Q[j][1]),Y(Q[j][2]));cx.stroke();});
+cx.setLineDash([]);
+tri(P,"#0b3d91","rgba(11,61,145,.25)");
+tri(Q,"#b71c1c","rgba(183,28,28,.25)");
+document.getElementById("rule").innerHTML=ruleText();
+var h="";
+P.forEach(function(p,j){h+="<tr><td>"+p[0]+"("+fm(p[1])+", "+fm(p[2])+")</td><td><b>"+Q[j][0]+"("+fm(Q[j][1])+", "+fm(Q[j][2])+")</b></td></tr>";});
+document.getElementById("tb").innerHTML=h;
+}
+buildTabs();buildCtl();render();
+window.addEventListener("resize",render);
+})();
+</script>
+</body>
+</html>
